@@ -14,4 +14,4 @@ try {
 }
 const r = analyze(raw || '');
 process.stdout.write((asJson ? formatJson(r) : formatText(r)) + '\n');
-if (strict && (r && r.items || []).some(f => f.level === 'high')) process.exit(1);
+if (strict && (r?.items || []).some(f => f.level === 'high')) process.exit(1);
