@@ -12,6 +12,6 @@ try {
     console.error(`Error reading input: ${e.message}`);
     process.exit(1);
 }
-const r = analyze(raw || '');
+const r = analyze((raw || '').trim());
 process.stdout.write((asJson ? formatJson(r) : formatText(r)) + '\n');
 if (strict && (r?.items || []).some(f => f.level === 'high')) process.exit(1);
