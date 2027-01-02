@@ -1,0 +1,5 @@
+GET /users 200 auth
+POST /users 201
+GET /users/{id} 200 auth
+POST /users 201 auth
+DELETE /users/:id 204
