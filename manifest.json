@@ -2,11 +2,46 @@
   "slug": "api-contract",
   "title": "API Contract",
   "stack": "Node",
+  "version": "1.0.0",
   "description": "Inventory HTTP routes from plain-text API specs and catch duplicate endpoints, mixed path styles and unauthenticated writes.",
   "features": "- Parses METHOD /path lines with optional status codes\n- Flags duplicate method+path pairs\n- Detects :id vs {id} path-style mixing\n- Warns on write methods without an auth marker",
   "usage": "Analyze a file or stdin (text or JSON):\n\n```bash\nnode cli.js sample.txt\nnode cli.js - --json < input.txt\nnode cli.js sample.txt --strict\n```\n\nExit code is `1` in `--strict` mode when a `high` severity finding is present, otherwise `0`.",
   "cliHelp": "node cli.js <path|-> [--json] [--strict] [--max-lines N]",
   "engineApi": "import { analyze, formatText, formatJson } from \"./src/core.js\";\n\nconst report = analyze(sampleText);\nconsole.log(formatText(report));\nconsole.log(formatJson(report));",
   "inputPlaceholder": "Paste endpoint lines, e.g. GET /users/{id} 200 auth…",
-  "example": "GET /users 200 auth\nPOST /users 201\nGET /users/{id} 200 auth\nPOST /users 201 auth\nDELETE /users/:id 204\n"
+  "example": "GET /users 200 auth\nPOST /users 201\nGET /users/{id} 200 auth\nPOST /users 201 auth\nDELETE /users/:id 204\n",
+  "schemaVersion": 2,
+  "system": {
+    "pipeline": [
+      "ingest",
+      "normalize",
+      "rules",
+      "score",
+      "report",
+      "compare"
+    ],
+    "modules": [
+      "src/rules.js",
+      "src/engine.js",
+      "src/report.js",
+      "src/core.js",
+      "cli.js",
+      "assets/app.js"
+    ],
+    "commands": [
+      "analyze",
+      "check",
+      "diff",
+      "fmt",
+      "init",
+      "help"
+    ],
+    "formats": [
+      "text",
+      "json",
+      "md",
+      "sarif"
+    ],
+    "reportVersion": "1.0.0"
+  }
 }
