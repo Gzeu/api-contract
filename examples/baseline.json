@@ -1,0 +1,76 @@
+{
+  "tool": "api-contract",
+  "version": "1.0.0",
+  "summary": "Inventoried 5 endpoints and found 4 findings.",
+  "metrics": {
+    "endpoints": 5,
+    "unique": 4,
+    "methods": {
+      "GET": 2,
+      "POST": 2,
+      "DELETE": 1
+    },
+    "findings": 4,
+    "bytes": 104,
+    "lines": 6,
+    "checksum": "404710a7",
+    "score": 45,
+    "grade": "D",
+    "high": 1,
+    "warn": 3,
+    "info": 0
+  },
+  "score": 45,
+  "grade": "D",
+  "counts": {
+    "high": 1,
+    "warn": 3,
+    "info": 0
+  },
+  "items": [
+    {
+      "id": "WRITE_WITHOUT_AUTH",
+      "level": "warn",
+      "where": "line 2",
+      "message": "POST /users has no auth annotation"
+    },
+    {
+      "id": "DUPLICATE_ROUTE",
+      "level": "high",
+      "where": "line 4",
+      "message": "Duplicate route POST /users"
+    },
+    {
+      "id": "WRITE_WITHOUT_AUTH",
+      "level": "warn",
+      "where": "line 5",
+      "message": "DELETE /users/:id has no auth annotation"
+    },
+    {
+      "id": "MIXED_PATH_STYLE",
+      "level": "warn",
+      "where": "spec",
+      "message": "Uses both :param and {param} path styles"
+    }
+  ],
+  "rules": [
+    {
+      "id": "WRITE_WITHOUT_AUTH",
+      "level": "warn",
+      "message": "POST /users has no auth annotation",
+      "fix": "Review line 2 and align it with the documented WRITE_WITHOUT_AUTH rule."
+    },
+    {
+      "id": "DUPLICATE_ROUTE",
+      "level": "high",
+      "message": "Duplicate route POST /users",
+      "fix": "Review line 4 and align it with the documented DUPLICATE_ROUTE rule."
+    },
+    {
+      "id": "MIXED_PATH_STYLE",
+      "level": "warn",
+      "message": "Uses both :param and {param} path styles",
+      "fix": "Review spec and align it with the documented MIXED_PATH_STYLE rule."
+    }
+  ]
+}
